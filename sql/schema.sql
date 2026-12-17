@@ -1,3 +1,6 @@
+CREATE DATABASE IF NOT EXISTS mediatheque;
+USE mediatheque;
+
 create table category(
     id int AUTO_INCREMENT PRIMARY KEY,
     libelle VARCHAR(100) NOT NULL,
@@ -29,13 +32,17 @@ CREATE TABLE ouvrage_categorie (
 
     PRIMARY KEY (category_id, ouvrages_ISBN)
 );
-create table prets(
-    id int AUTO_INCREMENT PRIMARY KEY,
+CREATE TABLE prets (
+    id INT AUTO_INCREMENT PRIMARY KEY,
     adherents_id INT NOT NULL,
     ouvrages_ISBN VARCHAR(17) NOT NULL,
+    borrow_date DATE NOT NULL,
+    due_date DATE NOT NULL,
+    return_date DATE,
+
     FOREIGN KEY (adherents_id) REFERENCES adherents(id),
     FOREIGN KEY (ouvrages_ISBN) REFERENCES ouvrages(ISBN),
-    borrow_date date NOT NULL,
-    due_date date NOT NULL CHECK(due_date > borrow_date),
-    return_date date CHECK (return_date IS NULL OR return_date > borrow_date)
+
+    CHECK (due_date > borrow_date),
+    CHECK (return_date IS NULL OR return_date > borrow_date)
 );
