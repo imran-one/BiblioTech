@@ -14,6 +14,7 @@ Vérifier l'intégrité des données et le bon fonctionnement des contraintes SQ
 | Adhérent inexistant dans un prêt | Refuser l'insertion | Réussi — FOREIGN KEY |
 | Suppression d'un adhérent ayant des prêts | Refuser la suppression | Réussi — FOREIGN KEY |
 | Suppression d'un ouvrage lié à des catégories | Refuser la suppression | Réussi — FOREIGN KEY |
+| Date de retour avant la date d'emprunt | Refuser l'insertion | Réussi — CHECK |
 
 ## Conclusion
 
